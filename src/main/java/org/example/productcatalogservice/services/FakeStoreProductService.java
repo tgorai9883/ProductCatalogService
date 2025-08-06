@@ -45,6 +45,11 @@ public class FakeStoreProductService implements IProductService {
         return from(fakeStoreProductDtoOutput);
     }
 
+    @Override
+    public void deleteProduct(Long productId) {
+
+    }
+
     private Product from(FakeStoreProductDto fakeStoreProductDto) {
         Product product = new Product();
         product.setId(fakeStoreProductDto.getId());
