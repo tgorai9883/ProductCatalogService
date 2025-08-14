@@ -73,4 +73,10 @@ public class ProductController {
         productService.deleteProduct(productId);
     }
 
+    @GetMapping("/products/{userId}/{productId}")
+    public ProductDto getProductDetailsBasedOnUserScope(@PathVariable Long userId, @PathVariable Long productId) {
+        Product product = productService.getProductDetailsBasedOnUserScope(userId, productId);
+        return ProductMapper.toDto(product);
+    }
+
 }

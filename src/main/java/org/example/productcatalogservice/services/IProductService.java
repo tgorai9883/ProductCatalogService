@@ -14,4 +14,6 @@ public interface IProductService {
     Product replaceProduct(Product product, Long id);
 
     void deleteProduct(Long productId);
+
+    Product getProductDetailsBasedOnUserScope(Long userId, Long productId);
 }

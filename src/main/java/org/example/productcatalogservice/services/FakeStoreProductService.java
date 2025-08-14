@@ -50,6 +50,11 @@ public class FakeStoreProductService implements IProductService {
 
     }
 
+    @Override
+    public Product getProductDetailsBasedOnUserScope(Long userId, Long productId) {
+        return null;
+    }
+
     private Product from(FakeStoreProductDto fakeStoreProductDto) {
         Product product = new Product();
         product.setId(fakeStoreProductDto.getId());
