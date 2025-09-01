@@ -5,20 +5,34 @@ import org.example.productcatalogservice.dtos.FakeStoreProductDto;
 import org.example.productcatalogservice.models.Category;
 import org.example.productcatalogservice.models.Product;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Primary;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@Primary
 public class FakeStoreProductService implements IProductService {
     @Autowired
     private FakeStoreApiClient fakeStoreApiClient;
 
+    @Autowired
+    private RedisTemplate<String, Object> redisTemplate;
+
     @Override
     public Product getProductById(Long id) {
 
-        FakeStoreProductDto fakeStoreProductDto = fakeStoreApiClient.getFakeStoreProductById(id);
-        if(fakeStoreProductDto == null) return null;
+        FakeStoreProductDto fakeStoreProductDto = null;
+
+        fakeStoreProductDto = (FakeStoreProductDto) redisTemplate.opsForHash().get("PRODUCT_BY_ID", id);
+
+        if (fakeStoreProductDto == null) {
+            fakeStoreProductDto = fakeStoreApiClient.getFakeStoreProductById(id);
+            if(fakeStoreProductDto == null) return null;
+            redisTemplate.opsForHash().put("PRODUCT_BY_ID", id, fakeStoreProductDto);
+        }
+
         return from(fakeStoreProductDto);
     }
 
